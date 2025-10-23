@@ -1,0 +1,40 @@
+<odoo>
+    <data>
+        <!--        <template id="account_tax_totals_widget_inherit" inherit_id="account.tax_totals_widget">-->
+        <!--            <xpath expr="//span[normalize-space(text())='Untaxed Amount']" position="replace">-->
+        <!--                <span>Price Total</span>-->
+        <!--            </xpath>-->
+        <!--        </template>-->
+        <!--
+            Inherit the account.tax_totals_widget template and replace
+            the 'Untaxed Amount' label with 'Price Total'.
+            We include two xpath targets to be robust across Odoo versions:
+              - a t-esc usage: t-esc="labels.untaxed"
+              - a plain span with the English text "Untaxed Amount"
+            If your instance uses translations, you may want to provide a translation entry
+            instead of forcing the English string here.
+        -->
+<!--                <template id="document_tax_totals_template_inherit" inherit_id="account.document_tax_totals_template">-->
+<!--                    &lt;!&ndash; Replace the default label 'Untaxed Amount' with 'Subtotal' &ndash;&gt;-->
+<!--                    <xpath expr="//span[normalize-space(text())='Untaxed Amount']" position="replace">-->
+<!--                        <span t-out="subtotal['name']">Subtotal</span>-->
+<!--                    </xpath>-->
+<!--                </template>-->
+
+        <template id="document_tax_totals_template_inherit" inherit_id="account.document_tax_totals_template">
+            <xpath expr="//tr[@class='o_subtotal']/td/span" position="replace">
+                <span>Subtotal</span>
+            </xpath>
+        </template>
+
+
+        <!--            &lt;!&ndash; Fallback: replace plain text span that equals 'Untaxed Amount' &ndash;&gt;-->
+        <!--            <xpath expr="//span[normalize-space(text())='Untaxed Amount']" position="replace">-->
+        <!--                <span>-->
+        <!--                    <t t-esc="'Price Total'"/>-->
+        <!--                </span>-->
+        <!--            </xpath>-->
+
+
+    </data>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_delete_invoice,delete.invoice,orm_used.model_delete_invoice,base.group_user,1,1,1,1
+access_credit.note.button,credit.note.button,orm_used.model_credit_note_button,base.group_user,1,1,1,1
+
+
